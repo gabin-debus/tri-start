@@ -1,0 +1,300 @@
+<title>Tri START</title>
+<meta name="claude:search" content="Application de tri des victimes selon les méthodes START et JumpSTART, au format téléphone. On répond aux questions par oui ou non, on obtient une couleur de tri, et un compte rendu donne le nombre de victimes par couleur en fin d'intervention. Interface sobre, thème clair.">
+<style>
+:root{
+  --fond:#e9ecef; --carte:#ffffff; --texte:#1a2027; --doux:#5d6670; --pale:#8c949d;
+  --trait:#d6dbe0; --trait-fort:#b3bac3; --survol:#f2f4f6; --action:#1f2a37;
+  --vert:#2e7d32; --jaune:#f0c419; --rouge:#c62828; --noir:#161616; --indet:#6b7280;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fond); color:var(--texte); font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.4}
+button,input{font:inherit; color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.scene{min-height:100vh; display:flex; justify-content:center; align-items:center;
+  padding-block:20px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.tel{width:400px; max-width:100%; height:min(820px, calc(100vh - 40px)); min-height:600px; background:var(--carte);
+  border:1px solid var(--trait-fort); border-radius:28px; overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 1px 2px rgba(20,30,40,.06), 0 10px 30px rgba(20,30,40,.10)}
+
+.barre{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px; min-height:60px;
+  border-bottom:1px solid var(--trait); flex:none; background:var(--carte)}
+.barre .titre{font-weight:650; font-size:15px; text-align:center; flex:1}
+.lien{background:none; border:none; padding:8px 6px; font-size:14px; cursor:pointer; color:var(--texte); white-space:nowrap; min-width:84px; text-align:left; border-radius:6px}
+.lien.droite{text-align:right}
+.lien:hover{background:var(--survol)}
+.lien:disabled{visibility:hidden}
+.lien.attention{color:var(--rouge); font-weight:600}
+
+.ecran{flex:1; overflow:auto; display:flex; flex-direction:column; padding:22px 22px 24px}
+
+/* Question */
+.centre{flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; gap:0}
+.etape{font-size:13px; color:var(--doux); margin:0 0 10px}
+.question{font-size:26px; line-height:1.25; font-weight:650; margin:0 0 32px; text-wrap:balance}
+.choix{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.choix.liste{grid-template-columns:1fr; gap:9px}
+.rep{min-height:92px; border:1.5px solid var(--trait-fort); background:var(--carte); border-radius:14px; cursor:pointer;
+  font-size:22px; font-weight:600}
+.rep:hover{background:var(--survol); border-color:var(--action)}
+.rep:focus-visible,.principal:focus-visible,.second:focus-visible,.lien:focus-visible,.texte:focus-visible{outline:3px solid #6d8fb8; outline-offset:2px}
+.choix.liste .rep{min-height:58px; font-size:16px; font-weight:500; display:flex; align-items:center; gap:12px; padding:8px 14px; text-align:left}
+.choix.liste .rep b{display:inline-flex; width:30px; height:30px; border:1px solid var(--trait-fort); border-radius:7px; align-items:center; justify-content:center; font-size:15px; flex:none}
+.saisie{display:flex; gap:10px}
+.champ{flex:1; min-width:0; display:flex; align-items:center; border:1.5px solid var(--trait-fort); border-radius:14px; padding:0 16px; background:var(--carte)}
+.champ:focus-within{border-color:var(--action)}
+.champ input{flex:1; width:100%; min-width:0; border:none; outline:none; font-size:32px; font-weight:650; padding:16px 0; background:transparent; text-align:center}
+.unite{color:var(--doux); font-size:17px; margin-left:6px}
+.valider{background:var(--action); color:#fff; border:none; border-radius:14px; padding:0 22px; font-size:18px; font-weight:600; cursor:pointer}
+.erreur{color:var(--rouge); font-size:14px; margin-top:10px; min-height:20px}
+.outils{display:flex; justify-content:center; gap:8px; margin-top:22px; flex-wrap:wrap}
+.texte{background:none; border:1px solid var(--trait); border-radius:999px; padding:9px 16px; font-size:14.5px; color:var(--doux); cursor:pointer}
+.texte:hover{background:var(--survol); color:var(--texte)}
+.texte[aria-expanded="true"]{color:var(--texte); border-color:var(--trait-fort)}
+.explication{margin:14px auto 0; max-width:320px; font-size:15px; color:var(--texte); background:var(--survol); border-radius:10px; padding:12px 14px; text-align:left}
+
+/* Accueil */
+.accueil{flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center}
+.accueil h1{font-size:30px; margin:0 0 6px}
+.accueil .sous{color:var(--doux); margin:0 0 28px}
+.compteurs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 28px}
+.compteurs div{border-radius:10px; padding:10px 4px; font-size:12px; font-weight:600; letter-spacing:.02em}
+.compteurs strong{display:block; font-size:24px; line-height:1.1}
+.principal{width:100%; background:var(--action); color:#fff; border:none; border-radius:14px; padding:18px; font-size:18px; font-weight:600; cursor:pointer}
+.principal:hover{filter:brightness(1.15)}
+.second{width:100%; background:none; border:1.5px solid var(--trait-fort); border-radius:14px; padding:15px; font-size:16px; font-weight:550; cursor:pointer; margin-top:10px}
+.second:hover{background:var(--survol)}
+.signature{font-size:12px; color:var(--pale); margin-top:24px}
+
+/* Couleurs */
+.c-vert{background:var(--vert); color:#fff} .c-jaune{background:var(--jaune); color:#1a1a1a}
+.c-rouge{background:var(--rouge); color:#fff} .c-noir{background:var(--noir); color:#fff} .c-indetermine{background:var(--indet); color:#fff}
+
+/* Résultat */
+.resultat{flex:1; display:flex; flex-direction:column; padding:22px}
+.resultat .milieu{flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center}
+.resultat .num{font-size:15px; opacity:.85; margin-bottom:10px}
+.resultat .grand{font-size:58px; font-weight:800; letter-spacing:.04em; line-height:1}
+.resultat .sens{font-size:20px; margin-top:14px; font-weight:500; text-wrap:balance}
+.resultat .principal{background:rgba(255,255,255,.96); color:#1a2027}
+.resultat.c-jaune .principal{background:#1a2027; color:#fff}
+.resultat .second{border-color:currentColor; color:inherit}
+.resultat .second:hover{background:rgba(255,255,255,.12)}
+.resultat.c-jaune .second:hover{background:rgba(0,0,0,.06)}
+
+/* Compte rendu */
+.cr h1{font-size:24px; margin:4px 0 4px}
+.cr .sous{color:var(--doux); margin:0 0 22px; font-size:14.5px}
+.total{display:flex; align-items:baseline; gap:10px; margin-bottom:18px}
+.total strong{font-size:44px; line-height:1}
+.ligne{display:grid; grid-template-columns:118px 1fr 34px; align-items:center; gap:12px; margin-bottom:12px}
+.ligne .nom{font-size:13px; font-weight:700; letter-spacing:.04em; border-radius:6px; padding:6px 8px; text-align:center}
+.ligne .piste{height:12px; background:var(--survol); border-radius:6px; overflow:hidden}
+.ligne .piste span{display:block; height:100%; border-radius:6px}
+.ligne .n{font-size:20px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums}
+.note{font-size:13.5px; color:var(--doux); margin:6px 0 0}
+.cr .bas{margin-top:auto; padding-top:20px}
+</style>
+
+<div class="scene">
+  <main class="tel" aria-label="Application de tri des victimes">
+    <div class="barre" id="barre"></div>
+    <div class="ecran" id="ecran"></div>
+  </main>
+</div>
+
+<script>
+/*__BASE__*/
+/*__MOTEUR__*/
+{
+const moteur = creerMoteur(BASE);
+
+// Énoncés et explications du fichier Lisp, avec les accents
+const TXT = {
+  marche: {q:"La victime peut-elle marcher seule ?", e:"Une victime qui marche seule n'a pas de détresse vitale : elle est classée verte et peut attendre."},
+  age: {q:"Quel âge a la victime ?", u:"ans", e:"Les seuils ne sont pas les mêmes chez l'enfant : en dessous de 8 ans, on utilise JumpSTART."},
+  apparence: {q:"La victime paraît-elle être un enfant ou un adulte ?", e:"Sans âge connu, on utilise JumpSTART si la victime paraît être un enfant."},
+  respire: {q:"La victime respire-t-elle ?", e:"Une victime qui ne respire pas doit d'abord avoir les voies aériennes libérées."},
+  respire_apres_liberation: {q:"Après libération des voies aériennes, la victime respire-t-elle ?", e:"Si la victime se remet à respirer après libération des voies aériennes, c'est une urgence immédiate (rouge)."},
+  frequence_respiratoire: {q:"Combien de respirations par minute ?", u:"/ min", e:"Plus de 30 respirations par minute chez l'adulte, ou moins de 15 ou plus de 45 chez l'enfant, est une détresse respiratoire (rouge)."},
+  pouls_peripherique: {q:"Le pouls périphérique est-il présent ?", e:"Chez l'enfant, l'absence de pouls signale une mauvaise circulation (rouge), ou un décès s'il ne respire pas (noir)."},
+  respire_apres_insufflations: {q:"Après 5 insufflations, l'enfant respire-t-il ?", e:"Un enfant en apnée qui a un pouls peut encore être sauvé : s'il respire après 5 insufflations il est rouge, sinon noir."},
+  remplissage_capillaire: {q:"Temps de recoloration capillaire ?", u:"s", e:"Une recoloration de plus de 2 secondes signale une mauvaise circulation (rouge)."},
+  pouls_radial: {q:"Le pouls radial est-il présent ?", e:"Le remplissage ne peut pas être mesuré : l'absence de pouls radial signale aussi une mauvaise circulation (rouge)."},
+  obeit_ordres: {q:"La victime obéit-elle à un ordre simple, comme serrer la main ?", e:"Une victime qui n'obéit pas à un ordre simple a un état de conscience altéré (rouge)."},
+  avpu: {q:"État de conscience de l'enfant ?", e:"Un enfant qui ne réagit pas, ou qui réagit mal à la douleur, a un état de conscience altéré (rouge)."}
+};
+const VAL = {oui:"Oui", non:"Non", present:"Présent", absent:"Absent", enfant:"Enfant", adulte:"Adulte"};
+const AVPU = [["a","A","Alerte, éveillé"],["v","V","Réagit à la voix"],["p-approprie","P","Réagit à la douleur, de façon appropriée"],
+  ["p-inapproprie","P","Réagit à la douleur, de façon inappropriée"],["u","U","Ne réagit pas"]];
+const ETAPE = {couleur:"Marche", categorie_age:"Âge", respiration:"Respiration", perfusion:"Circulation", etat_mental:"État de conscience"};
+const COULEUR = {
+  rouge:["ROUGE","Urgence immédiate, à traiter en premier"],
+  jaune:["JAUNE","Urgence différée"],
+  vert:["VERT","Blessé léger, la victime peut attendre"],
+  noir:["NOIR","Victime décédée"],
+  indetermine:["À RÉÉVALUER","Tri impossible, il faut réévaluer la victime"]
+};
+const ORDRE = ["rouge","jaune","vert","noir"];
+
+let ecran = "accueil";       // accueil | question | resultat | compte-rendu
+let reponses = [];           // [[attribut, valeur], ...]
+let res = null;
+let triees = [];             // couleurs des victimes triées
+let debut = null, fin = null;
+let confirme = false, minut = null, pourquoiOuvert = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const heure = d => d.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+const numVictime = () => triees.length + (ecran === "resultat" ? 0 : 1);
+const compte = c => triees.filter(x => x === c).length;
+
+function avancer(){
+  res = moteur.lancer(Object.fromEntries(reponses));
+  if (res.fini){ triees.push(res.couleur); ecran = "resultat"; }
+  else ecran = "question";
+  confirme = false; pourquoiOuvert = false;
+  dessiner();
+}
+function nouvelleVictime(){ if (!debut) debut = new Date(); reponses = []; avancer(); }
+function repondre(attr, v){ reponses.push([attr, v]); avancer(); }
+function retour(){
+  if (!reponses.length) return;
+  if (ecran === "resultat") triees.pop();
+  reponses.pop(); avancer();
+}
+function abandonner(){
+  if (!confirme){
+    confirme = true; dessinerBarre();
+    clearTimeout(minut); minut = setTimeout(() => { confirme = false; dessinerBarre(); }, 3000);
+    return;
+  }
+  confirme = false; reponses = []; ecran = "accueil"; dessiner();
+}
+function terminer(){ fin = new Date(); ecran = "compte-rendu"; dessiner(); }
+function nouvelleIntervention(){ triees = []; debut = null; fin = null; reponses = []; ecran = "accueil"; dessiner(); }
+
+function dessinerBarre(){
+  const b = $("barre");
+  if (ecran === "question" || ecran === "resultat"){
+    b.innerHTML = `<button class="lien" id="bRetour" type="button" ${reponses.length ? "" : "disabled"}>‹ Retour</button>
+      <div class="titre">Victime ${numVictime()}</div>
+      ${ecran === "question"
+        ? `<button class="lien droite ${confirme ? "attention" : ""}" id="bAband" type="button">${confirme ? "Confirmer ?" : "Abandonner"}</button>`
+        : `<span class="lien droite" aria-hidden="true"></span>`}`;
+    $("bRetour").onclick = retour;
+    if ($("bAband")) $("bAband").onclick = abandonner;
+  } else {
+    b.innerHTML = `<div class="titre">${ecran === "accueil" ? "Tri START · JumpSTART" : "Fin d'intervention"}</div>`;
+  }
+}
+
+function dessinerAccueil(){
+  const n = triees.length;
+  $("ecran").innerHTML = `<div class="accueil">
+      <h1>Tri des victimes</h1>
+      <p class="sous">${n ? `${n} victime${n > 1 ? "s" : ""} triée${n > 1 ? "s" : ""} depuis ${heure(debut)}` : "Afflux massif de blessés"}</p>
+      ${n ? `<div class="compteurs">${ORDRE.map(c => `<div class="c-${c}"><strong>${compte(c)}</strong>${COULEUR[c][0]}</div>`).join("")}</div>` : ""}
+      <button class="principal" id="bNouv" type="button">Nouvelle victime</button>
+      ${n ? `<button class="second" id="bFin" type="button">Terminer l'intervention</button>` : ""}
+      <p class="signature">IA01 · TP3 · E. Chahrour et G. Debus</p>
+    </div>`;
+  $("bNouv").onclick = nouvelleVictime;
+  if ($("bFin")) $("bFin").onclick = terminer;
+}
+
+function dessinerQuestion(){
+  const attr = res.attribut, t = TXT[attr], q = moteur.QUESTIONS[attr];
+  const etape = res.regle ? (ETAPE[res.regle.ccl[0]] || "") : "";
+  let zone;
+  if (q.reponses === "nombre"){
+    zone = `<form class="saisie" id="fNb" autocomplete="off">
+        <label class="champ"><input id="iNb" inputmode="decimal" aria-label="${esc(t.q)}"><span class="unite">${t.u || ""}</span></label>
+        <button class="valider" type="submit">Valider</button>
+      </form><div class="erreur" id="err" role="alert"></div>`;
+  } else if (attr === "avpu"){
+    zone = `<div class="choix liste">${AVPU.map(([v,l,d]) => `<button class="rep" type="button" data-v="${v}"><b>${l}</b>${d}</button>`).join("")}</div>`;
+  } else {
+    zone = `<div class="choix">${q.reponses.map(v => `<button class="rep" type="button" data-v="${v}">${VAL[v]}</button>`).join("")}</div>`;
+  }
+  $("ecran").innerHTML = `<div class="centre">
+      <p class="etape">${etape}</p>
+      <h2 class="question">${esc(t.q).replace(/-/g, "\u2011")}</h2>
+      ${zone}
+      <div class="outils">
+        ${attr === "marche" ? "" : `<button class="texte" id="bNsp" type="button">Je ne sais pas</button>`}
+        <button class="texte" id="bPq" type="button" aria-expanded="${pourquoiOuvert}">Pourquoi ?</button>
+      </div>
+      ${pourquoiOuvert ? `<p class="explication">${esc(t.e)}</p>` : ""}
+    </div>`;
+  document.querySelectorAll(".rep").forEach(b => b.onclick = () => repondre(attr, b.dataset.v));
+  if ($("bNsp")) $("bNsp").onclick = () => repondre(attr, "indetermine");
+  $("bPq").onclick = () => { pourquoiOuvert = !pourquoiOuvert; const v = $("iNb") ? $("iNb").value : null; dessinerQuestion(); if (v !== null) $("iNb").value = v; };
+  if (q.reponses === "nombre"){
+    const inp = $("iNb"); inp.focus();
+    $("fNb").onsubmit = ev => {
+      ev.preventDefault();
+      const s = inp.value.trim().replace(",", ".");
+      const n = Number(s);
+      if (s === "" || !isFinite(n) || n < 0){ $("err").textContent = "Réponse non comprise : entrez un nombre."; inp.focus(); return; }
+      repondre(attr, n);
+    };
+  }
+}
+
+function dessinerResultat(){
+  const c = res.couleur, [lib, sens] = COULEUR[c];
+  const e = $("ecran");
+  e.innerHTML = `<div class="resultat c-${c}">
+      <div class="milieu">
+        <div class="num">Victime ${numVictime()}</div>
+        <div class="grand">${lib}</div>
+        <div class="sens">${sens}</div>
+      </div>
+      <button class="principal" id="bSuiv" type="button">Victime suivante</button>
+      <button class="second" id="bFin" type="button">Terminer l'intervention</button>
+    </div>`;
+  e.style.padding = "0";
+  $("bSuiv").onclick = nouvelleVictime;
+  $("bFin").onclick = terminer;
+}
+
+function dessinerCompteRendu(){
+  const n = triees.length, max = Math.max(1, n);
+  const indet = compte("indetermine");
+  const lignes = ORDRE.map(c => `<div class="ligne">
+      <span class="nom c-${c}">${COULEUR[c][0]}</span>
+      <span class="piste"><span class="c-${c}" style="width:${compte(c) / max * 100}%"></span></span>
+      <span class="n">${compte(c)}</span></div>`).join("");
+  $("ecran").innerHTML = `<div class="cr" style="display:flex;flex-direction:column;flex:1">
+      <h1>Compte rendu</h1>
+      <p class="sous">Intervention de ${heure(debut)} à ${heure(fin)}</p>
+      <div class="total"><strong>${n}</strong><span>victime${n > 1 ? "s" : ""} triée${n > 1 ? "s" : ""}</span></div>
+      ${lignes}
+      ${indet ? `<div class="ligne"><span class="nom c-indetermine">À RÉÉVALUER</span>
+        <span class="piste"><span class="c-indetermine" style="width:${indet / max * 100}%"></span></span><span class="n">${indet}</span></div>
+        <p class="note">Victime${indet > 1 ? "s" : ""} dont la couleur n'a pas pu être déterminée.</p>` : ""}
+      <div class="bas">
+        <button class="second" id="bRep" type="button">Reprendre l'intervention</button>
+        <button class="principal" id="bNouvInt" type="button" style="margin-top:10px">Nouvelle intervention</button>
+      </div>
+    </div>`;
+  $("bRep").onclick = () => { fin = null; ecran = "accueil"; dessiner(); };
+  $("bNouvInt").onclick = nouvelleIntervention;
+}
+
+function dessiner(){
+  $("ecran").style.padding = "";
+  dessinerBarre();
+  if (ecran === "accueil") dessinerAccueil();
+  else if (ecran === "question") dessinerQuestion();
+  else if (ecran === "resultat") dessinerResultat();
+  else dessinerCompteRendu();
+  $("ecran").scrollTop = 0;
+}
+dessiner();
+}
+</script>

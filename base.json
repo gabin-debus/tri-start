@@ -1,0 +1,1007 @@
+{
+ "rules": [
+  {
+   "name": "R1",
+   "conds": [
+    [
+     ">=",
+     "age",
+     8
+    ]
+   ],
+   "ccl": [
+    "categorie_age",
+    "adulte"
+   ]
+  },
+  {
+   "name": "R2",
+   "conds": [
+    [
+     "<",
+     "age",
+     8
+    ]
+   ],
+   "ccl": [
+    "categorie_age",
+    "enfant"
+   ]
+  },
+  {
+   "name": "R3",
+   "conds": [
+    [
+     "equal",
+     "age",
+     "indetermine"
+    ],
+    [
+     "equal",
+     "apparence",
+     "adulte"
+    ]
+   ],
+   "ccl": [
+    "categorie_age",
+    "adulte"
+   ]
+  },
+  {
+   "name": "R4",
+   "conds": [
+    [
+     "equal",
+     "age",
+     "indetermine"
+    ],
+    [
+     "equal",
+     "apparence",
+     "enfant"
+    ]
+   ],
+   "ccl": [
+    "categorie_age",
+    "enfant"
+   ]
+  },
+  {
+   "name": "R5",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "non"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "absente"
+   ]
+  },
+  {
+   "name": "R6",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "oui"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R7",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "respire",
+     "oui"
+    ],
+    [
+     ">",
+     "frequence_respiratoire",
+     30
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R8",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "respire",
+     "oui"
+    ],
+    [
+     "<=",
+     "frequence_respiratoire",
+     30
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "normale"
+   ]
+  },
+  {
+   "name": "R9",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "oui"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R10",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "non"
+    ],
+    [
+     "equal",
+     "pouls_peripherique",
+     "absent"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "absente"
+   ]
+  },
+  {
+   "name": "R11",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "non"
+    ],
+    [
+     "equal",
+     "pouls_peripherique",
+     "present"
+    ],
+    [
+     "equal",
+     "respire_apres_insufflations",
+     "oui"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R12",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "non"
+    ],
+    [
+     "equal",
+     "respire_apres_liberation",
+     "non"
+    ],
+    [
+     "equal",
+     "pouls_peripherique",
+     "present"
+    ],
+    [
+     "equal",
+     "respire_apres_insufflations",
+     "non"
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "absente"
+   ]
+  },
+  {
+   "name": "R13",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "oui"
+    ],
+    [
+     "<",
+     "frequence_respiratoire",
+     15
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R14",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "oui"
+    ],
+    [
+     ">",
+     "frequence_respiratoire",
+     45
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "detresse"
+   ]
+  },
+  {
+   "name": "R15",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "respire",
+     "oui"
+    ],
+    [
+     ">=",
+     "frequence_respiratoire",
+     15
+    ],
+    [
+     "<=",
+     "frequence_respiratoire",
+     45
+    ]
+   ],
+   "ccl": [
+    "respiration",
+    "normale"
+   ]
+  },
+  {
+   "name": "R16",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     ">",
+     "remplissage_capillaire",
+     2
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "insuffisante"
+   ]
+  },
+  {
+   "name": "R17",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "<=",
+     "remplissage_capillaire",
+     2
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "correcte"
+   ]
+  },
+  {
+   "name": "R18",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "remplissage_capillaire",
+     "indetermine"
+    ],
+    [
+     "equal",
+     "pouls_radial",
+     "absent"
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "insuffisante"
+   ]
+  },
+  {
+   "name": "R19",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "remplissage_capillaire",
+     "indetermine"
+    ],
+    [
+     "equal",
+     "pouls_radial",
+     "present"
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "correcte"
+   ]
+  },
+  {
+   "name": "R20",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "pouls_peripherique",
+     "absent"
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "insuffisante"
+   ]
+  },
+  {
+   "name": "R21",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "equal",
+     "pouls_peripherique",
+     "present"
+    ]
+   ],
+   "ccl": [
+    "perfusion",
+    "correcte"
+   ]
+  },
+  {
+   "name": "R22",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "obeit_ordres",
+     "non"
+    ]
+   ],
+   "ccl": [
+    "etat_mental",
+    "altere"
+   ]
+  },
+  {
+   "name": "R23",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "adulte"
+    ],
+    [
+     "equal",
+     "obeit_ordres",
+     "oui"
+    ]
+   ],
+   "ccl": [
+    "etat_mental",
+    "correct"
+   ]
+  },
+  {
+   "name": "R24",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "member",
+     "avpu",
+     [
+      "p-inapproprie",
+      "u"
+     ]
+    ]
+   ],
+   "ccl": [
+    "etat_mental",
+    "altere"
+   ]
+  },
+  {
+   "name": "R25",
+   "conds": [
+    [
+     "equal",
+     "categorie_age",
+     "enfant"
+    ],
+    [
+     "member",
+     "avpu",
+     [
+      "a",
+      "v",
+      "p-approprie"
+     ]
+    ]
+   ],
+   "ccl": [
+    "etat_mental",
+    "correct"
+   ]
+  },
+  {
+   "name": "R26",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "oui"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "vert"
+   ]
+  },
+  {
+   "name": "R27",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "non"
+    ],
+    [
+     "equal",
+     "respiration",
+     "absente"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "noir"
+   ]
+  },
+  {
+   "name": "R28",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "non"
+    ],
+    [
+     "equal",
+     "respiration",
+     "detresse"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "rouge"
+   ]
+  },
+  {
+   "name": "R29",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "non"
+    ],
+    [
+     "equal",
+     "respiration",
+     "normale"
+    ],
+    [
+     "equal",
+     "perfusion",
+     "insuffisante"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "rouge"
+   ]
+  },
+  {
+   "name": "R30",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "non"
+    ],
+    [
+     "equal",
+     "respiration",
+     "normale"
+    ],
+    [
+     "equal",
+     "perfusion",
+     "correcte"
+    ],
+    [
+     "equal",
+     "etat_mental",
+     "altere"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "rouge"
+   ]
+  },
+  {
+   "name": "R31",
+   "conds": [
+    [
+     "equal",
+     "marche",
+     "non"
+    ],
+    [
+     "equal",
+     "respiration",
+     "normale"
+    ],
+    [
+     "equal",
+     "perfusion",
+     "correcte"
+    ],
+    [
+     "equal",
+     "etat_mental",
+     "correct"
+    ]
+   ],
+   "ccl": [
+    "couleur",
+    "jaune"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "attr": "marche",
+   "enonce": "La victime peut-elle marcher seule ? (oui/non)",
+   "reponses": [
+    "oui",
+    "non"
+   ],
+   "explication": "Une victime qui marche seule n'a pas de detresse vitale : elle est classee verte et peut attendre."
+  },
+  {
+   "attr": "age",
+   "enonce": "Quel age a la victime (en annees) ?",
+   "reponses": "nombre",
+   "explication": "Les seuils ne sont pas les memes chez l'enfant : en dessous de 8 ans, on utilise JumpSTART."
+  },
+  {
+   "attr": "apparence",
+   "enonce": "La victime parait-elle etre un enfant ou un adulte ? (enfant/adulte)",
+   "reponses": [
+    "enfant",
+    "adulte"
+   ],
+   "explication": "Sans age connu, on utilise JumpSTART si la victime parait etre un enfant."
+  },
+  {
+   "attr": "respire",
+   "enonce": "La victime respire-t-elle ? (oui/non)",
+   "reponses": [
+    "oui",
+    "non"
+   ],
+   "explication": "Une victime qui ne respire pas doit d'abord avoir les voies aeriennes liberees."
+  },
+  {
+   "attr": "respire_apres_liberation",
+   "enonce": "Apres liberation des voies aeriennes, la victime respire-t-elle ? (oui/non)",
+   "reponses": [
+    "oui",
+    "non"
+   ],
+   "explication": "Si la victime se remet a respirer apres liberation des voies aeriennes, c'est une urgence immediate (rouge)."
+  },
+  {
+   "attr": "frequence_respiratoire",
+   "enonce": "Combien de respirations par minute ?",
+   "reponses": "nombre",
+   "explication": "Plus de 30 respirations par minute chez l'adulte, ou moins de 15 ou plus de 45 chez l'enfant, est une detresse respiratoire (rouge)."
+  },
+  {
+   "attr": "pouls_peripherique",
+   "enonce": "Le pouls peripherique est-il present ? (present/absent)",
+   "reponses": [
+    "present",
+    "absent"
+   ],
+   "explication": "Chez l'enfant, l'absence de pouls signale une mauvaise circulation (rouge), ou un deces s'il ne respire pas (noir)."
+  },
+  {
+   "attr": "respire_apres_insufflations",
+   "enonce": "Apres 5 insufflations, l'enfant respire-t-il ? (oui/non)",
+   "reponses": [
+    "oui",
+    "non"
+   ],
+   "explication": "Un enfant en apnee qui a un pouls peut encore etre sauve : s'il respire apres 5 insufflations il est rouge, sinon noir."
+  },
+  {
+   "attr": "remplissage_capillaire",
+   "enonce": "Temps de recoloration capillaire (en secondes) ?",
+   "reponses": "nombre",
+   "explication": "Une recoloration de plus de 2 secondes signale une mauvaise circulation (rouge)."
+  },
+  {
+   "attr": "pouls_radial",
+   "enonce": "Le pouls radial est-il present ? (present/absent)",
+   "reponses": [
+    "present",
+    "absent"
+   ],
+   "explication": "Le remplissage ne peut pas etre mesure : l'absence de pouls radial signale aussi une mauvaise circulation (rouge)."
+  },
+  {
+   "attr": "obeit_ordres",
+   "enonce": "La victime obeit-elle a un ordre simple, comme serrer la main ? (oui/non)",
+   "reponses": [
+    "oui",
+    "non"
+   ],
+   "explication": "Une victime qui n'obeit pas a un ordre simple a un etat de conscience altere (rouge)."
+  },
+  {
+   "attr": "avpu",
+   "enonce": "Etat de conscience de l'enfant ? (a / v / p-approprie / p-inapproprie / u)",
+   "reponses": [
+    "a",
+    "v",
+    "p-approprie",
+    "p-inapproprie",
+    "u"
+   ],
+   "explication": "Un enfant qui ne reagit pas, ou qui reagit mal a la douleur, a un etat de conscience altere (rouge)."
+  }
+ ],
+ "jeux": [
+  {
+   "num": 1,
+   "desc": "Adulte qui marche",
+   "attendu": "vert",
+   "reponses": {
+    "marche": "oui"
+   }
+  },
+  {
+   "num": 2,
+   "desc": "Adulte qui ne respire pas, meme apres liberation des voies aeriennes",
+   "attendu": "noir",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "non",
+    "respire_apres_liberation": "non"
+   }
+  },
+  {
+   "num": 3,
+   "desc": "Adulte qui respire apres liberation des voies aeriennes",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "non",
+    "respire_apres_liberation": "oui"
+   }
+  },
+  {
+   "num": 4,
+   "desc": "Adulte, 34 respirations par minute",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 34
+   }
+  },
+  {
+   "num": 5,
+   "desc": "Adulte, recoloration en 3 secondes",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 20,
+    "remplissage_capillaire": 3
+   }
+  },
+  {
+   "num": 6,
+   "desc": "Adulte qui n'obeit pas aux ordres simples",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 20,
+    "remplissage_capillaire": 1,
+    "obeit_ordres": "non"
+   }
+  },
+  {
+   "num": 7,
+   "desc": "Adulte sans signe de gravite",
+   "attendu": "jaune",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 20,
+    "remplissage_capillaire": 1,
+    "obeit_ordres": "oui"
+   }
+  },
+  {
+   "num": 8,
+   "desc": "Adulte, remplissage impossible a mesurer, pouls radial present",
+   "attendu": "jaune",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 20,
+    "remplissage_capillaire": "indetermine",
+    "pouls_radial": "present",
+    "obeit_ordres": "oui"
+   }
+  },
+  {
+   "num": 9,
+   "desc": "Adulte, valeurs limites : 30 par minute et 2 secondes",
+   "attendu": "jaune",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 30,
+    "remplissage_capillaire": 2,
+    "obeit_ordres": "oui"
+   }
+  },
+  {
+   "num": 10,
+   "desc": "Enfant de 5 ans en apnee, pouls present, respire apres 5 insufflations",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 5,
+    "respire": "non",
+    "respire_apres_liberation": "non",
+    "pouls_peripherique": "present",
+    "respire_apres_insufflations": "oui"
+   }
+  },
+  {
+   "num": 11,
+   "desc": "Enfant de 5 ans, 50 respirations par minute",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 5,
+    "respire": "oui",
+    "frequence_respiratoire": 50
+   }
+  },
+  {
+   "num": 12,
+   "desc": "Enfant de 5 ans qui reagit mal a la douleur (P inapproprie)",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": 5,
+    "respire": "oui",
+    "frequence_respiratoire": 30,
+    "pouls_peripherique": "present",
+    "avpu": "p-inapproprie"
+   }
+  },
+  {
+   "num": 13,
+   "desc": "Enfant de 5 ans qui repond a la voix (V)",
+   "attendu": "jaune",
+   "reponses": {
+    "marche": "non",
+    "age": 5,
+    "respire": "oui",
+    "frequence_respiratoire": 30,
+    "pouls_peripherique": "present",
+    "avpu": "v"
+   }
+  },
+  {
+   "num": 14,
+   "desc": "Age inconnu, parait adulte, 40 respirations par minute",
+   "attendu": "rouge",
+   "reponses": {
+    "marche": "non",
+    "age": "indetermine",
+    "apparence": "adulte",
+    "respire": "oui",
+    "frequence_respiratoire": 40
+   }
+  },
+  {
+   "num": 15,
+   "desc": "Age inconnu, parait enfant, 40 respirations par minute",
+   "attendu": "jaune",
+   "reponses": {
+    "marche": "non",
+    "age": "indetermine",
+    "apparence": "enfant",
+    "respire": "oui",
+    "frequence_respiratoire": 40,
+    "pouls_peripherique": "present",
+    "avpu": "a"
+   }
+  },
+  {
+   "num": 16,
+   "desc": "Adulte, perfusion impossible a evaluer",
+   "attendu": "indetermine",
+   "reponses": {
+    "marche": "non",
+    "age": 35,
+    "respire": "oui",
+    "frequence_respiratoire": 20,
+    "remplissage_capillaire": "indetermine",
+    "pouls_radial": "indetermine",
+    "obeit_ordres": "oui"
+   }
+  }
+ ]
+}
