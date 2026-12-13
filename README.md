@@ -19,7 +19,6 @@ n'est nécessaire.
 - `src/moteur.js` : retranscription du chaînage arrière du fichier Lisp
   (`chercher-valeur`, `verifier_ou`, `verifier_et`, `appartient`).
 - `src/template.html` : l'interface (HTML, CSS, JavaScript).
-- `outils/` : scripts pour régénérer l'application et la tester.
 
 ## Modifier la base de règles
 
